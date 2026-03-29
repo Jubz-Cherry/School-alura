@@ -1,10 +1,11 @@
-from django.shortcuts import render
-from django.http import JsonResponse
+from escola.models import Estudante,Curso
+from escola.serializers import EstudanteSerializer,CursoSerializer
+from rest_framework import viewsets
 
-def students(request):
-    if request.method == 'GET':
-        students = {
-            'id': '1',
-            'name': 'John Doe',
-        }
-    return JsonResponse(students)
+class EstudanteViewSet(viewsets.ModelViewSet):
+    queryset = Estudante.objects.all()
+    serializer_class = EstudanteSerializer
+
+class CursoViewSet(viewsets.ModelViewSet):
+    queryset = Curso.objects.all()
+    serializer_class = CursoSerializer
